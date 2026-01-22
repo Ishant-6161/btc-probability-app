@@ -6,6 +6,35 @@ from .db import get_connection
 
 app = FastAPI(title="BTC Probability API")
 
+from fastapi import FastAPI
+import sqlite3
+
+app = FastAPI()
+
+@app.get("/predict/latest")
+def get_latest_prediction():
+    conn = sqlite3.connect("backend/app/database.db")
+    cursor = conn.cursor()
+
+    row = cursor.execute("""
+        SELECT date, probability, bias, created_at
+        FROM predictions
+        ORDER BY date DESC
+        LIMIT 1
+    """).fetchone()
+
+    conn.close()
+
+    if row is None:
+        return {"error": "No prediction available"}
+
+    return {
+        "date": row[0],
+        "probability": row[1],
+        "bias": row[2],
+        "created_at": row[3]
+    }
+
 @app.get("/health")
 def health_check():
     return {"status": "ok"}

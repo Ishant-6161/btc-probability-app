@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BTC Probability Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bullish: '#22c55e',
+            bearish: '#ef4444',
+            neutral: '#eab308',
+            glass: 'rgba(255,255,255,0.08)'
+          },
+          boxShadow: {
+            glow: '0 0 40px rgba(255,255,255,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="dark bg-gradient-to-br from-black via-gray-900 to-black text-white min-h-screen">
+
+  <div class="max-w-5xl mx-auto px-6 py-12">
+
+    <!-- Header -->
+    <header class="mb-12 flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">BTC Probability</h1>
+        <p class="text-gray-400 text-sm mt-1">
+          Automated daily ML outlook · 1D timeframe
+        </p>
+      </div>
+
+      <span class="text-xs text-gray-500 uppercase tracking-widest">
