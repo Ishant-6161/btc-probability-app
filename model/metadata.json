@@ -1,0 +1,7 @@
+{
+  "model_type": "XGBoost Classifier",
+  "prediction": "Probability BTC goes UP next day",
+  "timeframe": "BTC 1D",
+  "trained_on": "100% historical data",
+  "target": "P(close[t+1] > close[t])"
+}

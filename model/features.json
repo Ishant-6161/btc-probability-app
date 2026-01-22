@@ -1,0 +1,14 @@
+[
+  "return_1",
+  "return_5",
+  "range",
+  "ema_ratio",
+  "ema_20",
+  "volatility",
+  "atr",
+  "vol_ma_ratio",
+  "vol_change",
+  "num_trades",
+  "taker_base_vol",
+  "taker_quote_vol"
+]
