@@ -2,42 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BTC Probability Dashboard</title>
+  <title>BTC ML Dashboard</title>
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            bullish: '#22c55e',
-            bearish: '#ef4444',
-            neutral: '#eab308',
-            glass: 'rgba(255,255,255,0.08)'
-          },
-          boxShadow: {
-            glow: '0 0 40px rgba(255,255,255,0.08)'
-          }
-        }
-      }
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0f172a, #020617);
     }
-  </script>
+  </style>
 </head>
 
-<body class="dark bg-gradient-to-br from-black via-gray-900 to-black text-white min-h-screen">
+<body class="text-white min-h-screen p-8">
 
-  <div class="max-w-5xl mx-auto px-6 py-12">
+  <!-- HEADER -->
+  <h1 class="text-3xl font-semibold mb-8">📊 Model Insights</h1>
 
-    <!-- Header -->
-    <header class="mb-12 flex items-center justify-between">
-      <div>
-        <h1 class="text-3xl font-bold tracking-tight">BTC Probability</h1>
-        <p class="text-gray-400 text-sm mt-1">
-          Automated daily ML outlook · 1D timeframe
-        </p>
-      </div>
+  <!-- TOP METRICS -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
 
-      <span class="text-xs text-gray-500 uppercase tracking-widest">
+    <div class="bg-white/5 backdrop-blur-lg p-6 rounded-xl border border-cyan-400/20">
+      <p class="text-sm text-gray-400">Last Predicted Price</p>
+      <h2 id="lastPrice" class="text-2xl font-bold text-cyan-400">$--</h2>
+      <p class="text-green-400 mt-1">↑ Long</p>
+    </div>
+
+    <div class="bg-white/5 backdrop-blur-lg p-6 rounded-xl border border-cyan-400/20">
+      <p class="text-sm text-gray-400">Model Confidence</p>
+      <h2 id="confidence" class="text-2xl font-bold">--%</h2>
+    </div>
+
+    <div class="bg-white/5 backdrop-blur-lg p-6 rounded-xl border border-cyan-400/20">
+      <p class="text-sm text-gray-400">24H Return</p>
+      <h2 id="return24h" class="text-2xl font-bold text-green-400">--%</h2>
+    </div>
+
+  </div>
+
+  <!-- CUMULATIVE RETURN -->
+  <div class="bg-white/5 backdrop-blur-lg p-6 rounded-xl border border-cyan-400/20 mb-14">
+    <h3 class="text-lg mb-4">Cumulative Return From Start Date</h3>
+    <canvas id="cumulativeChart"></canvas>
+  </div>
+
+  <!-- PREDICTED VS REAL -->
+  <div class="bg-white/5 backdrop-blur-lg p-6 rounded-xl border border-cyan-400/20">
+    <h3 class="text-lg mb-4">Predicted vs Real BTC Price</h3>
+    <canvas id="comparisonChart"></canvas>
+  </div>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+</body>
+</html>
