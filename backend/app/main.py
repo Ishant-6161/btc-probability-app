@@ -1,30 +1,65 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
+import numpy as np
+
+from app.binance_data import get_binance_data
+from app.features import build_features
+from app.model import load_model
 
 app = FastAPI()
 
-# --------------------
-# CORS (IMPORTANT)
-# --------------------
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # allow frontend access
-    allow_credentials=True,
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# --------------------
-# TEST API ENDPOINT
-# --------------------
+# Load model once
+model = load_model()
+
+
 @app.get("/api/predictions")
-def get_predictions():
+def get_predictions(
+    tf: str = Query("1h", enum=["15m", "1h", "4h"])
+):
+    # Fetch market data
+    df = get_binance_data(timeframe=tf, limit=200)
+
+    # Build ML features
+    X = build_features(df)
+
+    # Align price data with features
+    df_used = df.loc[X.index]
+
+    # Model probability output
+    probs = model.predict_proba(X)[:, 1]
+
+    # ✅ FIXED cumulative returns
+    cum_returns = np.cumsum(probs - np.mean(probs))
+
     return {
-        "last_prediction": 64250.5,
-        "confidence": 0.927,
-        "return_24h": 3.15,
-        "dates": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        "cumulative_returns": [5, 12, 18, 35, 42, 55],
-        "real_prices": [42000, 46000, 48000, 45000, 52000, 50000],
-        "predicted_prices": [43000, 47000, 46000, 48000, 54000, 52000]
+        "timeframe": tf,
+        "last_prediction": float(probs[-1]),
+        "confidence": float(np.std(probs)),
+        "dates": df_used.index.astype(str).tolist(),
+
+        # OHLC (used by frontend line chart)
+        "ohlc": df_used[["open", "high", "low", "close"]]
+        .to_dict(orient="records"),
+
+        "cumulative_returns": cum_returns.tolist()
+    }
+
+
+@app.get("/api/features")
+def get_features(
+    tf: str = Query("1h", enum=["15m", "1h", "4h"])
+):
+    df = get_binance_data(timeframe=tf, limit=200)
+    X = build_features(df)
+
+    return {
+        "timeframe": tf,
+        "features": X.iloc[-1].to_dict()
     }
